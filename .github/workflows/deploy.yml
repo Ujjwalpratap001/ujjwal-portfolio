@@ -32,6 +32,8 @@ jobs:
         run: npm install
 
       - name: Build portfolio
+        env:
+          VITE_MONKEYTYPE_API_URL: ${{ vars.MONKEYTYPE_API_URL }}
         run: npm run build -- --base=/${{ github.event.repository.name }}/
 
       - name: Configure GitHub Pages
