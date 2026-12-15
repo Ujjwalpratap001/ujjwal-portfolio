@@ -31,6 +31,11 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Check Monkeytype integration scripts
+        run: |
+          node --check cloudflare/monkeytype-worker/src/index.js
+          node --check public/userscripts/monkeytype-live-sync.user.js
+
       - name: Build portfolio
         env:
           VITE_MONKEYTYPE_API_URL: ${{ vars.MONKEYTYPE_API_URL }}
