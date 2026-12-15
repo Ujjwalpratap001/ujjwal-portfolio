@@ -53,7 +53,7 @@ In the GitHub repository, open Settings → Secrets and variables → Actions �
 
 This is a public endpoint URL, not a secret. The GitHub Pages workflow injects it as VITE_MONKEYTYPE_API_URL at build time. Re-run the workflow or push a new commit after adding the variable.
 
-Open the portfolio once after deployment. That seeds the current activity baseline before the companion starts adding local counts, which helps reconcile the heatmap without double-counting results already reflected by Monkeytype.
+Open the portfolio once after deployment. The Worker stores a daily activity baseline before the companion starts adding local counts, which helps reconcile the heatmap without double-counting results already reflected by Monkeytype.
 
 ## 4. Install the Monkeytype companion
 
