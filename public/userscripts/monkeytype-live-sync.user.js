@@ -124,7 +124,7 @@
     sentForThisTest = true;
     const words = metrics.words + (metrics.currentWordCharacters > 0 ? 1 : 0);
     pendingPayload = {
-      testId: (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + "-" + Math.random().toString(36).slice(2)),
+      testId: (crypto.randomUUID ? crypto.randomUUID() : "id-" + Date.now().toString(16) + "-" + Math.random().toString(36).slice(2)),
       timestamp: Date.now(),
       words,
       letters: metrics.letters,
