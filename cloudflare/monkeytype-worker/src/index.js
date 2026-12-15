@@ -219,6 +219,14 @@ async function dashboard(env) {
     : (activityResult.status === "fulfilled" ? dataOf(activityResult.value) : null);
 
   const apiDays = activityMap(activity);
+  // Snapshot the upstream daily counts before any browser-companion events arrive.
+  // Later totals use max(upstream, baseline + locally tracked) to avoid double counting.
+  if (apiDays.size > 0) {
+    const baselineStatements = [...apiDays.entries()].map(([date, count]) =>
+      env.DB.prepare("INSERT OR IGNORE INTO activity_baseline (date_utc, api_tests_at_start) VALUES (?, ?)").bind(date, count),
+    );
+    if (baselineStatements.length > 0) await env.DB.batch(baselineStatements);
+  }
   const [baselineRows, trackedRows, totals] = await Promise.all([
     env.DB.prepare("SELECT date_utc, api_tests_at_start FROM activity_baseline").all(),
     env.DB.prepare("SELECT date_utc, COUNT(*) AS tests FROM typing_tests GROUP BY date_utc").all(),
