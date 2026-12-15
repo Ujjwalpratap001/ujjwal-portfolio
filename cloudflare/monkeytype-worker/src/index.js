@@ -144,7 +144,7 @@ async function ingest(request, env) {
   }
 
   const testId = typeof body.testId === "string" ? body.testId : "";
-  if (!/^[a-f0-9-]{20,80}$/i.test(testId)) return json({ error: "Invalid testId." }, 400, corsHeaders(origin, true));
+  if (!/^[a-z0-9-]{20,80}$/i.test(testId)) return json({ error: "Invalid testId." }, 400, corsHeaders(origin, true));
 
   let words, letters, keyPresses;
   try {
