@@ -1,5 +1,6 @@
 name = "monkeytype-live-sync"
 main = "src/index.js"
+account_id = "10118e08fa0375979eda4bc0c935629d"
 compatibility_date = "2026-12-15"
 
 [[d1_databases]]
