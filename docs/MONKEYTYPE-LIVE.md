@@ -2,7 +2,7 @@
 
 The portfolio is a static Vite site hosted on GitHub Pages. A private Monkeytype ApeKey must not be put in the browser bundle, so live API requests go through a Cloudflare Worker and D1 database.
 
-The frontend is prepared to use the Worker URL from the public build variable VITE_MONKEYTYPE_API_URL. The Worker keeps the ApeKey and the companion-ingest token as server secrets.
+The frontend uses the public Worker URL https://monkeytype-live-sync.ujjwalpratapsingh624604.workers.dev by default; VITE_MONKEYTYPE_API_URL can override it for local testing. The Worker keeps the ApeKey and the companion-ingest token as server secrets.
 
 ## What is tracked
 
@@ -46,12 +46,7 @@ The deployed Worker URL will look like https://monkeytype-live-sync.<your-accoun
 
 ## 3. Connect GitHub Pages to the Worker
 
-In the GitHub repository, open Settings → Secrets and variables → Actions → Variables and create:
-
-- Name: MONKEYTYPE_API_URL
-- Value: the base Worker URL, for example https://monkeytype-live-sync.example.workers.dev
-
-This is a public endpoint URL, not a secret. The GitHub Pages workflow injects it as VITE_MONKEYTYPE_API_URL at build time. Re-run the workflow or push a new commit after adding the variable.
+The public portfolio already has this Worker's URL as its default API base, so no GitHub Actions variable is required. For an alternative Worker, set VITE_MONKEYTYPE_API_URL in your local build or add MONKEYTYPE_API_URL as a GitHub Actions variable.
 
 Open the portfolio once after deployment. The Worker stores a daily activity baseline before the companion starts adding local counts, which helps reconcile the heatmap without double-counting results already reflected by Monkeytype.
 
