@@ -5,7 +5,7 @@ import gsap from "gsap";
 import "./ActivityCards.css";
 
 const MONKEYTYPE_USERNAME = "prataap";
-const API_BASE = (import.meta.env.VITE_MONKEYTYPE_API_URL || "").replace(/\/+$/, "");
+const API_BASE = (import.meta.env.VITE_MONKEYTYPE_API_URL || "https://monkeytype-live-sync.ujjwalpratapsingh624604.workers.dev").replace(/\/+$/, "");
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const activityWeeks = [
