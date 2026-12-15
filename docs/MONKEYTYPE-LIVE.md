@@ -25,7 +25,7 @@ Cloudflare prints a database ID. Copy it into cloudflare/monkeytype-worker/wrang
 
 Create the tables:
 
-    npx wrangler d1 execute monkeytype-live --remote --file=cloudflare/monkeytype-worker/schema.sql
+    npx wrangler d1 execute monkeytype-live --remote --file=cloudflare/monkeytype-worker/schema.sql --config=cloudflare/monkeytype-worker/wrangler.toml
 
 ## 2. Create the Worker and add secrets
 
