@@ -29,7 +29,7 @@ jobs:
           node-version: 22
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --prefer-online --no-audit --no-fund --registry=https://registry.npmjs.org/
 
       - name: Check Monkeytype integration scripts
         run: |
