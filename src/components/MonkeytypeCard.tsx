@@ -116,7 +116,7 @@ function AnimatedMetric({ value }: { value: number | null | undefined }) {
       ease: "power2.out",
       onUpdate: () => setDisplay(formatCompact(Math.round(counter.n))),
     });
-    return () => tween.kill();
+    return () => { tween.kill(); };
   }, [value]);
   return <>{display}</>;
 }
