@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
 import { Activity, Clock3, KeyRound, Languages, RefreshCw, Type, Zap } from "lucide-react";
 import gsap from "gsap";
 import "./ActivityCards.css";
@@ -295,7 +296,7 @@ function MetricCard({
   value,
   caption,
 }: {
-  icon: React.ReactNode;
+  icon: ReactNode;
   label: string;
   value: number | null | undefined;
   caption: string;
@@ -353,7 +354,7 @@ export default function MonkeytypeCard() {
     };
   }, [refresh]);
 
-  const connected = Boolean(dashboard?.connected?.stats || dashboard?.connected?.profile || dashboard?.connected?.latest);
+  const connected = !error && Boolean(dashboard?.connected?.stats || dashboard?.connected?.profile || dashboard?.connected?.latest);
   const stats = dashboard?.stats;
   const tracking = dashboard?.tracking;
   const latest = dashboard?.latest;
@@ -378,7 +379,7 @@ export default function MonkeytypeCard() {
         <div className="mt-head-actions">
           <span className={"mt-connection " + (connected ? "is-connected" : API_BASE ? "is-offline" : "is-snapshot")}>
             <i />
-            {connected ? "CONNECTED" : API_BASE ? "OFFLINE" : "SNAPSHOT"}
+            {connected ? "CONNECTED" : loading && !dashboard ? "CONNECTING" : API_BASE ? "OFFLINE" : "SNAPSHOT"}
           </span>
           <button className="mt-refresh" type="button" onClick={() => void refresh(false)} disabled={!API_BASE || refreshing} aria-label="Refresh Monkeytype dashboard">
             <RefreshCw size={15} className={refreshing ? "is-spinning" : ""} />
