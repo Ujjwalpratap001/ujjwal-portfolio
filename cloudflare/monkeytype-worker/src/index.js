@@ -225,7 +225,9 @@ async function dashboard(env) {
     const baselineStatements = [...apiDays.entries()].map(([date, count]) =>
       env.DB.prepare("INSERT OR IGNORE INTO activity_baseline (date_utc, api_tests_at_start) VALUES (?, ?)").bind(date, count),
     );
-    if (baselineStatements.length > 0) await env.DB.batch(baselineStatements);
+    for (let index = 0; index < baselineStatements.length; index += 100) {
+      await env.DB.batch(baselineStatements.slice(index, index + 100));
+    }
   }
   const [baselineRows, trackedRows, totals] = await Promise.all([
     env.DB.prepare("SELECT date_utc, api_tests_at_start FROM activity_baseline").all(),
