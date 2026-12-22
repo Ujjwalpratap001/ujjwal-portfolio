@@ -6,6 +6,7 @@ import TiltCard from '../components/TiltCard';
 import Magnetic from '../components/Magnetic';
 import { GitHubIcon } from '../components/Icons';
 import { GalleryMockup, QuizMockup } from '../components/Mockups';
+import ProjectImageGallery from '../components/ProjectImageGallery';
 import { asset } from '../lib/assets';
 
 const stateLabel: Record<FeatureState, string> = {
@@ -43,8 +44,10 @@ function Stage({ p }: { p: Project }) {
   return (
     <div className="project__stage" data-clip>
       <i className="stage__glow" data-drift aria-hidden="true" />
-      <TiltCard className="stage__card">
-        {p.image ? (
+      <TiltCard className={`stage__card ${p.galleryImages?.length ? 'stage__card--gallery' : ''}`}>
+        {p.galleryImages?.length ? (
+          <ProjectImageGallery images={p.galleryImages} title={p.title} />
+        ) : p.image ? (
           <img className="stage__img" src={asset(p.image)} alt={`Screenshot of ${p.title}`} loading="lazy" />
         ) : p.mockup === 'quiz' ? (
           <QuizMockup />
@@ -54,18 +57,24 @@ function Stage({ p }: { p: Project }) {
           <div className="mock mock--empty">Add a screenshot in portfolioData.ts</div>
         )}
       </TiltCard>
-      {!p.image && p.mockup !== 'none' && <p className="stage__caption">Interface sketch. Replace with a real screenshot.</p>}
+      {!p.image && !p.galleryImages?.length && p.mockup !== 'none' && (
+        <p className="stage__caption">Interface sketch. Replace with a real screenshot.</p>
+      )}
     </div>
   );
 }
 
 function Feature({ p, flip }: { p: Project; flip: boolean }) {
   return (
-    <article className={`project ${flip ? 'project--flip' : ''}`} aria-labelledby={`${p.id}-title`}>
+    <article className={`project ${flip ? 'project--flip' : ''} ${p.spotlight ? 'project--spotlight' : ''}`} aria-labelledby={`${p.id}-title`}>
       <span className="project__ghost" aria-hidden="true">{p.title}</span>
 
       <div className="project__body">
-        <p className="project__meta">{p.category} <span className="project__status">{p.status}</span></p>
+        <p className="project__meta">
+          {p.spotlight && <span className="project__spotlight-label">FLAGSHIP PROJECT</span>}
+          <span>{p.category}</span>
+          <span className="project__status">{p.status}</span>
+        </p>
         <h3 id={`${p.id}-title`} className="project__title">{p.title}</h3>
         <p className="project__tagline">{p.tagline}</p>
         <p className="project__desc">{p.description}</p>
