@@ -16,27 +16,56 @@ export default function Certificates() {
           </div>
         ) : (
           <ul className="cert-grid">
-            {certificates.map((c) => (
-              <li key={c.id} className="cert">
-                <div className="cert__preview">
-                  {c.preview || c.type === 'image' ? (
-                    <img src={asset(c.preview ?? c.file)} alt={`Certificate: ${c.title}`} loading="lazy" />
-                  ) : (
-                    <span className="cert__pdf"><FileText size={34} aria-hidden="true" />PDF</span>
+            {certificates.map((c) => {
+              const preview = c.preview ?? (c.type === 'image' ? c.file : undefined);
+
+              return (
+                <li key={c.id} className="cert">
+                  <div className="cert__preview">
+                    {preview ? (
+                      <img src={asset(preview)} alt={`Certificate: ${c.title}`} loading="lazy" />
+                    ) : c.type === 'pdf' ? (
+                      <span className="cert__pdf">
+                        <FileText size={34} aria-hidden="true" />
+                        PDF certificate
+                      </span>
+                    ) : (
+                      <span className="cert__placeholder">
+                        <BadgeCheck size={34} aria-hidden="true" />
+                        LEARNING MILESTONE
+                      </span>
+                    )}
+                  </div>
+
+                  <h3>{c.title}</h3>
+                  {(c.issuer || c.date) && (
+                    <p className="cert__meta">{[c.issuer, c.date].filter(Boolean).join(' · ')}</p>
                   )}
-                </div>
-                <h3>{c.title}</h3>
-                <p className="cert__meta">{c.issuer}, {c.date}</p>
-                <div className="cert__links">
-                  <a className="btn btn--ghost" href={asset(c.file)} target="_blank" rel="noreferrer">View certificate</a>
-                  {c.verifyUrl && (
-                    <a className="btn btn--link" href={c.verifyUrl} target="_blank" rel="noreferrer">
-                      Verify <ArrowUpRight size={14} aria-hidden="true" />
-                    </a>
+
+                  <p className="cert__learning">
+                    <strong>What I learned</strong>
+                    {c.learning}
+                  </p>
+
+                  {c.credentialId && (
+                    <p className="cert__id">Certificate code: <code>{c.credentialId}</code></p>
                   )}
-                </div>
-              </li>
-            ))}
+
+                  <div className="cert__links">
+                    {c.file && (
+                      <a className="btn btn--ghost" href={asset(c.file)} target="_blank" rel="noreferrer">
+                        View certificate <ArrowUpRight size={14} aria-hidden="true" />
+                      </a>
+                    )}
+                    {c.verifyUrl && (
+                      <a className="btn btn--link" href={c.verifyUrl} target="_blank" rel="noreferrer">
+                        Verify <ArrowUpRight size={14} aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         )}
       </div>
