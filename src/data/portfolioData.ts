@@ -15,7 +15,12 @@ export type JourneyKind = 'education' | 'learning' | 'project' | 'experience' | 
 export interface Skill { name: string; level: SkillLevel }
 export interface SkillGroup { title: string; skills: Skill[] }
 export interface Feature { label: string; state: FeatureState }
+export interface ProjectGalleryImage { src: string; alt: string; caption: string }
 export interface Project {
+  /** Optional screenshot gallery shown inside the project showcase. */
+  galleryImages?: ProjectGalleryImage[];
+  /** Give the project a stronger visual treatment and a flagship label. */
+  spotlight?: boolean;
   id: string;
   title: string;
   tagline: string;
@@ -168,6 +173,43 @@ export const skillGroups: SkillGroup[] = [
  */
 
 export const projects: Project[] = [
+  {
+    id: 'typing-panda',
+    title: 'Typing Panda',
+    tagline: 'Practice. Learn. Improve.',
+    description:
+      'A full-featured typing practice platform built to help people improve speed, accuracy, and confidence. It combines timed typing tests, guided touch-typing lessons, progress tracking, achievements, account access, and a customisable interface in one product.',
+    category: 'Flagship project · Typing & learning platform',
+    stack: ['React', 'TypeScript', 'Vite', 'Firebase Authentication', 'Cloud Firestore'],
+    image: '',
+    mockup: 'none',
+    galleryImages: [
+    { src: 'https://raw.githubusercontent.com/UjjwalPratap001/typingpanda/main/project%20typing%20panda/Screenshot%202026-12-22%20204835.png', alt: 'Timed typing test with configurable modes, a live word count, and focused typing area.', caption: 'Practice test — Main practice screen with timed typing modes and live word progress.' },
+    { src: 'https://raw.githubusercontent.com/UjjwalPratap001/typingpanda/main/project%20typing%20panda/Screenshot%202026-12-22%20204845.png', alt: 'Guided touch-typing lessons with a keyboard visualisation and structured home-row practice.', caption: 'Learn touch typing — Keyboard layout and home-row lesson cards.' },
+    { src: 'https://raw.githubusercontent.com/UjjwalPratap001/typingpanda/main/project%20typing%20panda/Screenshot%202026-12-22%20204853.png', alt: 'Progressive Learn curriculum with right-hand practice, finger-specific drills, and capital-letter exercises.', caption: 'Progressive lessons — Right-hand, finger-specific and capital-letter exercises.' },
+    { src: 'https://raw.githubusercontent.com/UjjwalPratap001/typingpanda/main/project%20typing%20panda/Screenshot%202026-12-22%20204930.png', alt: 'Light-theme settings with behaviour, input, sound, caret, appearance, and theme controls.', caption: 'Light appearance — Settings in the light theme.' },
+    { src: 'https://raw.githubusercontent.com/UjjwalPratap001/typingpanda/main/project%20typing%20panda/Screenshot%202026-12-22%20204939.png', alt: 'Dark-theme settings with the same focused, customisable experience.', caption: 'Dark appearance — Settings in the dark theme.' },
+    { src: 'https://raw.githubusercontent.com/UjjwalPratap001/typingpanda/main/project%20typing%20panda/Screenshot%202026-12-22%20204950.png', alt: 'Live theme preview with selectable interface styles, including Colorful Glassmorphism.', caption: 'Interface styles — Live preview and visual interface-style selection.' },
+    { src: 'https://raw.githubusercontent.com/UjjwalPratap001/typingpanda/main/project%20typing%20panda/Screenshot%202026-12-22%20205002.png', alt: 'Classic Typing Panda interface style and Panda Night theme selection.', caption: 'Classic Typing Panda — Classic interface style with Panda Night theme.' },
+    { src: 'https://raw.githubusercontent.com/UjjwalPratap001/typingpanda/main/project%20typing%20panda/Screenshot%202026-12-22%20205014.png', alt: 'Theme selector offering Panda Night, Panda Light, Electric, system, random, and custom colours.', caption: 'Theme options — Theme selector with Panda Night, Panda Light, Electric, and more.' },
+    { src: 'https://raw.githubusercontent.com/UjjwalPratap001/typingpanda/main/project%20typing%20panda/Screenshot%202026-12-22%20205034.png', alt: 'Authentication screen with Google sign-in, email and password access, account creation, and guest mode.', caption: 'Account access — Google sign-in, email login, account creation, and guest mode.' },
+    { src: 'https://raw.githubusercontent.com/UjjwalPratap001/typingpanda/main/project%20typing%20panda/Screenshot%202026-12-22%20205044.png', alt: 'Achievement notifications for accuracy milestones, WPM milestones, and a new personal best.', caption: 'Achievements — Notifications for accuracy, WPM milestones, and personal bests.' },
+    ],
+    github: 'https://github.com/UjjwalPratap001/typingpanda',
+    live: 'https://typing-panda.web.app/',
+    status: 'Live',
+    featured: true,
+    spotlight: true,
+    features: [
+      { label: 'Timed typing tests with configurable modes', state: 'built' },
+      { label: 'Live WPM, accuracy, raw speed, and error tracking', state: 'built' },
+      { label: 'Guided touch-typing lessons and finger exercises', state: 'built' },
+      { label: 'Google sign-in and guest access', state: 'built' },
+      { label: 'Progress tracking, achievements, and notifications', state: 'built' },
+      { label: 'Leaderboard and cloud-synced user progress', state: 'built' },
+      { label: 'Customisable themes and interface styles', state: 'built' },
+    ],
+  },
   {
     id: 'gla-examprep',
     title: 'GLA ExamPrep',
