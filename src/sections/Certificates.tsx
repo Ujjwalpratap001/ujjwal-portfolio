@@ -21,26 +21,26 @@ export default function Certificates() {
 
               return (
                 <li key={c.id} className="cert">
-                  <div className="cert__preview">
+                  <a
+                    className="cert__preview cert__preview-link"
+                    href={asset(c.file)}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Open ${c.title} certificate`}
+                  >
                     {preview ? (
-                      <img src={asset(preview)} alt={`Certificate: ${c.title}`} loading="lazy" />
-                    ) : c.type === 'pdf' ? (
+                      <img src={asset(preview)} alt={`Certificate preview: ${c.title}`} loading="lazy" />
+                    ) : (
                       <span className="cert__pdf">
                         <FileText size={34} aria-hidden="true" />
                         PDF certificate
                       </span>
-                    ) : (
-                      <span className="cert__placeholder">
-                        <BadgeCheck size={34} aria-hidden="true" />
-                        LEARNING MILESTONE
-                      </span>
                     )}
-                  </div>
+                    <span className="cert__preview-hint">OPEN CERTIFICATE ↗</span>
+                  </a>
 
                   <h3>{c.title}</h3>
-                  {(c.issuer || c.date) && (
-                    <p className="cert__meta">{[c.issuer, c.date].filter(Boolean).join(' · ')}</p>
-                  )}
+                  <p className="cert__meta">{[c.issuer, c.date].filter(Boolean).join(' · ')}</p>
 
                   <p className="cert__learning">
                     <strong>What I learned</strong>
@@ -52,16 +52,9 @@ export default function Certificates() {
                   )}
 
                   <div className="cert__links">
-                    {c.file && (
-                      <a className="btn btn--ghost" href={asset(c.file)} target="_blank" rel="noreferrer">
-                        View certificate <ArrowUpRight size={14} aria-hidden="true" />
-                      </a>
-                    )}
-                    {c.verifyUrl && (
-                      <a className="btn btn--link" href={c.verifyUrl} target="_blank" rel="noreferrer">
-                        Verify <ArrowUpRight size={14} aria-hidden="true" />
-                      </a>
-                    )}
+                    <a className="btn btn--ghost" href={asset(c.file)} target="_blank" rel="noreferrer">
+                      View certificate <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
                   </div>
                 </li>
               );
