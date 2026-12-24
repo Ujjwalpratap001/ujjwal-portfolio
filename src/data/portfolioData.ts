@@ -305,17 +305,17 @@ export const journey: JourneyItem[] = [
     text: 'NumPy, Pandas, statistics, visualization and machine learning basics.',
   },
   {
-    kind: 'experience',
-    period: 'Oct 2026 – Present',
-    title: 'CEO · AP Creative Studio',
-    place: 'Student-led creative studio',
-    text: 'Leading the studio’s tech-led creative direction and website experience, coordinating the team, and shaping student-focused digital services.',
-  },
-  {
     kind: 'project',
     period: 'Live',
     title: 'Typing Panda',
     text: 'A typing practice and learning platform with timed tests, guided lessons, user accounts, progress tracking, achievements, and leaderboards.',
+  },
+  {
+    kind: 'experience',
+    period: 'Oct 2026 – Present',
+    title: 'Member · AP Creative Studio',
+    place: 'Student-led creative studio',
+    text: 'Contributing to the studio’s creative and digital projects, supporting its website experience and student-focused services as a team member.',
   },
   {
     kind: 'project',
