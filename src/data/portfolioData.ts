@@ -305,17 +305,28 @@ export const journey: JourneyItem[] = [
     text: 'NumPy, Pandas, statistics, visualization and machine learning basics.',
   },
   {
-    kind: 'project',
-    period: 'Building',
-    title: 'GLA ExamPrep',
-    text: 'A free quiz platform so GLA students can practice subject by subject.',
+    kind: 'experience',
+    period: 'Oct 2026 – Present',
+    title: 'CEO · AP Creative Studio',
+    place: 'Student-led creative studio',
+    text: 'Leading the studio’s tech-led creative direction and website experience, coordinating the team, and shaping student-focused digital services.',
   },
   {
     kind: 'project',
-    period: 'Building',
-    title: 'Wallora',
-    text: 'A wallpaper discovery and upload website with categories and Google sign-in.',
+    period: 'Live',
+    title: 'Typing Panda',
+    text: 'A typing practice and learning platform with timed tests, guided lessons, user accounts, progress tracking, achievements, and leaderboards.',
   },
-  // Add real internships, hackathons or events here, for example:
-  // { kind: 'event', period: 'March 2027', title: 'Hackathon name', place: 'Organizer', text: 'What you built.' },
+  {
+    kind: 'project',
+    period: 'Deployed · Ongoing',
+    title: 'GLA ExamPrep',
+    text: 'A free, subject-wise quiz platform built to help GLA University students practise for exams. Its first live version is online, with features continuing to evolve.',
+  },
+  {
+    kind: 'project',
+    period: 'Earlier project',
+    title: 'Wallora',
+    text: 'A React and Firebase wallpaper platform exploring category-based discovery, wallpaper uploads, and Google sign-in.',
+  },
 ];
