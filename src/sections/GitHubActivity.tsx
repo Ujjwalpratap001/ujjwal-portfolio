@@ -1,7 +1,6 @@
 import { useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { githubUrl, site } from '../data/portfolioData';
-import SectionHeading from '../components/SectionHeading';
 import CountUp from '../components/CountUp';
 import { GitHubIcon } from '../components/Icons';
 import { useAsync, useInView, formatDate } from '../lib/hooks';
@@ -44,7 +43,19 @@ export default function GitHubActivity() {
   return (
     <section id="activity" ref={ref} className="section activity" aria-labelledby="gh-title">
       <div className="wrap">
-        <SectionHeading id="gh-title" lines={['Shipping,', 'one commit at a time.']} />
+        <div className="gh-brand">
+          <div className="gh-brand__icon" aria-hidden="true">
+            <GitHubIcon size={38} />
+          </div>
+          <div className="gh-brand__copy">
+            <p className="gh-brand__eyebrow">OPEN SOURCE • CODE • COLLABORATION</p>
+            <h2 id="gh-title" className="heading gh-brand__title">
+              <span className="mask"><span data-rise>GitHub</span></span>
+              <span className="mask"><span className="gh-brand__accent" data-rise>Activity.</span></span>
+            </h2>
+          </div>
+          <span className="gh-brand__tag">MY CODE JOURNEY</span>
+        </div>
 
         {!username ? (
           <div className="state state--empty">
@@ -72,8 +83,8 @@ export default function GitHubActivity() {
                   <dd>{profile.status === 'success' ? <CountUp value={profile.data.public_repos} /> : profile.status === 'loading' ? '…' : 'n/a'}</dd>
                 </div>
                 <div>
-                  <dt>Contributions, last year</dt>
-                  <dd>{contrib.status === 'success' ? <CountUp value={contrib.data.total} /> : contrib.status === 'loading' ? '…' : 'n/a'}</dd>
+                  <dt>Followers</dt>
+                  <dd>{profile.status === 'success' ? <CountUp value={profile.data.followers} /> : profile.status === 'loading' ? '…' : 'n/a'}</dd>
                 </div>
               </dl>
 
@@ -92,6 +103,23 @@ export default function GitHubActivity() {
               )}
               {contrib.status === 'success' && (
                 <>
+                  <div className="gh-impact">
+                    <div className="gh-impact__copy">
+                      <p className="gh-impact__eyebrow">MY LAST 12 MONTHS ON GITHUB</p>
+                      <div className="gh-impact__number">
+                        <CountUp value={contrib.data.total} />
+                        <span>contributions</span>
+                      </div>
+                      <p className="gh-impact__caption">A year of commits, pull requests, issues and code reviews.</p>
+                    </div>
+                    <div className="gh-impact__mark" aria-hidden="true">
+                      <GitHubIcon size={76} />
+                    </div>
+                  </div>
+                  <div className="gh-heatmap-title">
+                    <h3>Contribution activity</h3>
+                    <span>Every green square represents a day of activity.</span>
+                  </div>
                   <Heatmap days={contrib.data.days} />
                   <div className="legend">
                     <span>Less</span>
@@ -99,8 +127,7 @@ export default function GitHubActivity() {
                     <span>More</span>
                   </div>
                   <p className="source">
-                    Counts come from GitHub&apos;s public contribution calendar, read through a free public service
-                    (github-contributions-api.jogruber.de). {contrib.fromCache ? 'Saved copy from' : 'Fetched'} {formatDate(contrib.savedAt)}.
+                    Counts come from GitHub&apos;s public contribution calendar via github-contributions-api.jogruber.de. This total includes public contribution types, not commits alone. {contrib.fromCache ? 'Saved copy from' : 'Fetched'} {formatDate(contrib.savedAt)}.
                   </p>
                 </>
               )}
