@@ -877,3 +877,107 @@ code { font-family: ui-monospace, Consolas, monospace; font-size: 0.9em; color: 
   .gh-heatmap-title span { font-size: 0.7rem; }
 }
 
+/* GitHub consistency score and activity-day proof */
+.gh-impact--consistency {
+  min-height: 230px;
+}
+.gh-impact--consistency .gh-impact__number strong {
+  display: inline-block;
+  color: #7ee787;
+  font-family: var(--f-head);
+  font-size: clamp(4.4rem, 9vw, 7.3rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.08em;
+  text-shadow: 0 0 38px rgba(126, 231, 135, 0.22);
+  font-variant-numeric: tabular-nums;
+}
+.gh-impact--consistency .gh-impact__number > span {
+  color: #f0f6fc;
+  font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+}
+.gh-impact--consistency .gh-impact__caption {
+  max-width: 48ch;
+}
+.gh-active-track {
+  width: min(100%, 440px);
+  height: 10px;
+  margin-top: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(126, 231, 135, 0.22);
+  border-radius: 999px;
+  background: rgba(1, 4, 9, 0.65);
+}
+.gh-active-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #238636, #3fb950, #7ee787);
+  box-shadow: 0 0 18px rgba(63, 185, 80, 0.35);
+  transition: width 1s ease;
+}
+.gh-active-track__label {
+  margin-top: 5px;
+  color: #8fe69a;
+  font-family: var(--f-head);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.gh-score-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.gh-score-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 128px;
+  padding: 15px;
+  border: 1px solid rgba(63, 185, 80, 0.2);
+  border-radius: 11px;
+  background: linear-gradient(150deg, rgba(46, 160, 67, 0.09), #0d1117 76%);
+}
+.gh-score-card > span {
+  color: #a5b6a8;
+  font-size: 0.76rem;
+}
+.gh-score-card > strong {
+  margin: 8px 0 4px;
+  color: #7ee787;
+  font-family: var(--f-head);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.gh-score-card > strong small {
+  color: #a5b6a8;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+.gh-score-card > small {
+  color: #7d8590;
+  font-size: 0.68rem;
+  line-height: 1.4;
+}
+.gh-heatmap-title {
+  margin-top: 25px;
+}
+.gh-heatmap-title span {
+  max-width: 54ch;
+}
+@media (max-width: 700px) {
+  .gh-score-grid {
+    grid-template-columns: 1fr;
+  }
+  .gh-score-card {
+    min-height: 104px;
+  }
+  .gh-impact--consistency {
+    min-height: 210px;
+  }
+}
+
