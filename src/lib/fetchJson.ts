@@ -22,6 +22,7 @@ export async function fetchJsonCached<T>(
   url: string,
   ttlMs: number,
   timeoutMs = 8000,
+  headers?: HeadersInit,
 ): Promise<FetchResult<T>> {
   const cacheKey = `portfolio:${key}`;
   let stale: CacheEntry<T> | null = null;
@@ -42,7 +43,7 @@ export async function fetchJsonCached<T>(
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const res = await fetch(url, { signal: controller.signal });
+    const res = await fetch(url, { signal: controller.signal, headers });
     if (!res.ok) throw new Error(`Request failed (HTTP ${res.status})`);
     const data = (await res.json()) as T;
     const savedAt = Date.now();
