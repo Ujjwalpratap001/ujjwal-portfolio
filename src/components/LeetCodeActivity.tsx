@@ -257,7 +257,7 @@ export default function LeetCodeActivity() {
             </div>
           )}
 
-          {data && (
+          {state.status === "success" && data && (
             <>
               <div className="act-stats">
                 <div><strong>{data.solved.toLocaleString()}</strong><span>problems solved</span></div>
