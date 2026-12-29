@@ -40,11 +40,11 @@ export default function Contact() {
                 <WhatsAppIcon size={16} /> WhatsApp
               </a>
             )}
-            {site.email && (
-              <a className="btn btn--ghost" href={`mailto:${site.email}`}>
-                <Mail size={16} aria-hidden="true" /> {site.email}
+            {[site.email, 'ujjwal_pratap@icloud.com'].filter(Boolean).map((email) => (
+              <a className="btn btn--ghost" href={`mailto:${email}`} key={email}>
+                <Mail size={16} aria-hidden="true" /> {email}
               </a>
-            )}
+            ))}
             {(site.phone || site.email) && (
               <button type="button" className="btn btn--ghost" onClick={downloadContact}>
                 <UserPlus size={16} aria-hidden="true" /> Save contact
