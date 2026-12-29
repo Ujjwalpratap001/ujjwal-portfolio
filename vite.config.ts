@@ -1,22 +1,9 @@
-//new code jo gpt se uthaya hai
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-  base: '/ujjwal-portfolio/',
+  // Netlify serves the site from the domain root. GitHub Pages overrides this
+  // with --base=/ujjwal-portfolio/ in .github/workflows/deploy.yml.
+  base: '/',
   plugins: [react()],
 });
-
-
-// old code of claude
-/*
-  import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-
-// base: './' makes every asset path relative, so the same build works on
-// https://<username>.github.io/<repo-name>/ without editing anything.
-export default defineConfig({
-  base: './',
-  plugins: [react()],
-});
-*/
