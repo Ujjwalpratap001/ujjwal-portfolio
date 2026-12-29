@@ -95,8 +95,8 @@ export default function GitHubActivity() {
           <div className="gh">
             <aside className="gh__profile">
               <img
-                src={profile.status === 'success' ? profile.data.avatar_url : `https://github.com/${username}.png?size=160`}
-                alt={`GitHub avatar of ${username}`}
+                src="/assets/github-profile-photo.png"
+                alt="Ujjwal Pratap's GitHub profile photo"
                 width={80}
                 height={80}
                 loading="lazy"
