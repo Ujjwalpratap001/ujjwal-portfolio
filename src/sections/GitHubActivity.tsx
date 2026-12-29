@@ -31,6 +31,31 @@ function Heatmap({ days }: { days: ContributionDay[] }) {
   );
 }
 
+function summarizeContributions(days: ContributionDay[], total: number) {
+  const active = days.filter((day) => day.count > 0).sort((a, b) => a.date.localeCompare(b.date));
+  let longestStreak = 0;
+  let currentRun = 0;
+  let previousDate: number | null = null;
+
+  for (const day of active) {
+    const [year, month, date] = day.date.split("-").map(Number);
+    const timestamp = Date.UTC(year, month - 1, date);
+    currentRun = previousDate !== null && timestamp - previousDate === 86400000 ? currentRun + 1 : 1;
+    longestStreak = Math.max(longestStreak, currentRun);
+    previousDate = timestamp;
+  }
+
+  const activeDays = active.length;
+  const totalDays = days.length;
+  return {
+    activeDays,
+    totalDays,
+    longestStreak,
+    activeRate: totalDays ? Math.round((activeDays / totalDays) * 100) : 0,
+    averagePerActiveDay: activeDays ? Math.round((total / activeDays) * 10) / 10 : 0,
+  };
+}
+
 export default function GitHubActivity() {
   const ref = useRef<HTMLElement>(null);
   const seen = useInView(ref);
@@ -103,23 +128,55 @@ export default function GitHubActivity() {
               )}
               {contrib.status === 'success' && (
                 <>
-                  <div className="gh-impact">
-                    <div className="gh-impact__copy">
-                      <p className="gh-impact__eyebrow">MY LAST 12 MONTHS ON GITHUB</p>
-                      <div className="gh-impact__number">
-                        <CountUp value={contrib.data.total} />
-                        <span>contributions</span>
-                      </div>
-                      <p className="gh-impact__caption">A year of commits, pull requests, issues and code reviews.</p>
-                    </div>
-                    <div className="gh-impact__mark" aria-hidden="true">
-                      <GitHubIcon size={76} />
-                    </div>
-                  </div>
-                  <div className="gh-heatmap-title">
-                    <h3>Contribution activity</h3>
-                    <span>Every green square represents a day of activity.</span>
-                  </div>
+                  {(() => {
+                    const summary = summarizeContributions(contrib.data.days, contrib.data.total);
+                    return (
+                      <>
+                        <div className="gh-impact gh-impact--consistency">
+                          <div className="gh-impact__copy">
+                            <p className="gh-impact__eyebrow">YOUR LAST 12 MONTHS ON GITHUB</p>
+                            <div className="gh-impact__number">
+                              <strong><CountUp value={summary.activeDays} /></strong>
+                              <span>active days</span>
+                            </div>
+                            <p className="gh-impact__caption">
+                              You made contributions on {summary.activeDays} out of {summary.totalDays} days — that is {summary.activeRate}% of the year.
+                            </p>
+                            <div className="gh-active-track" role="progressbar" aria-label="Share of days active on GitHub" aria-valuemin={0} aria-valuemax={100} aria-valuenow={summary.activeRate}>
+                              <span style={{ width: summary.activeRate + "%" }} />
+                            </div>
+                            <p className="gh-active-track__label">{summary.activeRate}% yearly activity</p>
+                          </div>
+                          <div className="gh-impact__mark" aria-hidden="true">
+                            <GitHubIcon size={76} />
+                          </div>
+                        </div>
+
+                        <div className="gh-score-grid">
+                          <div className="gh-score-card">
+                            <span>Total contributions</span>
+                            <strong><CountUp value={contrib.data.total} /></strong>
+                            <small>Commits, pull requests, issues & reviews</small>
+                          </div>
+                          <div className="gh-score-card">
+                            <span>Longest active streak</span>
+                            <strong><CountUp value={summary.longestStreak} /><small> days</small></strong>
+                            <small>Consecutive days with contributions</small>
+                          </div>
+                          <div className="gh-score-card">
+                            <span>Average per active day</span>
+                            <strong>{summary.averagePerActiveDay}</strong>
+                            <small>Contributions on days you were active</small>
+                          </div>
+                        </div>
+
+                        <div className="gh-heatmap-title">
+                          <h3>Your contribution calendar</h3>
+                          <span>Each square is one day · brighter green means more contributions.</span>
+                        </div>
+                      </>
+                    );
+                  })()}
                   <Heatmap days={contrib.data.days} />
                   <div className="legend">
                     <span>Less</span>
