@@ -57,3 +57,28 @@ export async function getGitHubContributions(username: string): Promise<FetchRes
   const total = days.reduce((sum, d) => sum + d.count, 0);
   return { data: { days, total }, fromCache: res.fromCache, savedAt: res.savedAt };
 }
+
+
+export interface GitHubCommitSearchResponse {
+  total_count: number;
+}
+
+/** Counts publicly searchable commits attributed to this GitHub username. */
+export function getGitHubCommitCount(username: string): Promise<FetchResult<number>> {
+  return fetchJsonCached<GitHubCommitSearchResponse>(
+    `gh-commits:${username.toLowerCase()}`,
+    `https://api.github.com/search/commits?q=author%3A${encodeURIComponent(username)}&per_page=1`,
+    SIX_HOURS,
+    8000,
+    { Accept: 'application/vnd.github+json' },
+  ).then((result) => {
+    if (typeof result.data.total_count !== 'number') {
+      throw new Error('GitHub did not return a public commit count.');
+    }
+    return {
+      data: result.data.total_count,
+      fromCache: result.fromCache,
+      savedAt: result.savedAt,
+    };
+  });
+}
