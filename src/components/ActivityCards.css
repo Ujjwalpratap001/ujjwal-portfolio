@@ -591,3 +591,230 @@
   font-size: 0.78rem;
 }
 
+/* LeetCode portfolio dashboard */
+.lc-card {
+  padding: clamp(18px, 3vw, 30px);
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(255, 106, 43, 0.08), transparent 34%),
+    #111113;
+}
+.lc-card__head {
+  align-items: center;
+  margin-bottom: 24px;
+}
+.lc-card__head h3 {
+  margin-top: 5px;
+  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+}
+.lc-eyebrow {
+  color: #ff9a5c;
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+.lc-profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 106, 43, 0.3);
+  border-radius: 999px;
+  color: #ff9a5c;
+  font-size: 0.82rem;
+}
+.lc-overview {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.8fr) minmax(0, 2fr);
+  gap: 16px;
+}
+.lc-solved {
+  display: grid;
+  align-content: center;
+  min-height: 170px;
+  padding: 22px;
+  border: 1px solid rgba(255, 106, 43, 0.25);
+  border-radius: 12px;
+  background: linear-gradient(145deg, rgba(255, 106, 43, 0.13), rgba(8, 8, 9, 0.75));
+}
+.lc-solved__label {
+  color: #c0b8b4;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.lc-solved strong {
+  margin: 8px 0 4px;
+  color: #ff9a5c;
+  font-family: var(--f-head);
+  font-size: clamp(3.2rem, 7vw, 5.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+}
+.lc-solved__caption {
+  color: #918b87;
+  font-size: 0.78rem;
+}
+.lc-difficulty {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.lc-difficulty__item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid rgba(246, 243, 240, 0.09);
+  border-radius: 12px;
+  background: #080809;
+}
+.lc-difficulty__item span {
+  color: #aaa39f;
+  font-size: 0.85rem;
+}
+.lc-difficulty__item strong {
+  font-family: var(--f-head);
+  font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+  line-height: 1;
+}
+.lc-difficulty__item--easy strong { color: #63c99a; }
+.lc-difficulty__item--medium strong { color: #e8bb54; }
+.lc-difficulty__item--hard strong { color: #f07878; }
+.lc-section-heading,
+.lc-achievements__intro,
+.lc-heatmap-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.lc-section-heading { margin: 28px 0 13px; }
+.lc-section-heading h4,
+.lc-achievements__intro h4,
+.lc-heatmap-heading h4 {
+  color: #f6f3f0;
+  font-family: var(--f-head);
+  font-size: 1rem;
+  font-weight: 600;
+}
+.lc-section-heading > span,
+.lc-achievements__intro > span,
+.lc-heatmap-heading > span {
+  color: #85817e;
+  font-size: 0.75rem;
+}
+.lc-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.lc-metric {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 116px;
+  padding: 15px;
+  border: 1px solid rgba(246, 243, 240, 0.08);
+  border-radius: 10px;
+  background: #080809;
+}
+.lc-metric--highlight {
+  border-color: rgba(255, 106, 43, 0.28);
+  background: rgba(255, 106, 43, 0.055);
+}
+.lc-metric__label {
+  color: #a9a29e;
+  font-size: 0.75rem;
+}
+.lc-metric strong {
+  margin: 9px 0 4px;
+  color: #f6f3f0;
+  font-family: var(--f-head);
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  line-height: 1.05;
+}
+.lc-metric--highlight strong { color: #ff9a5c; }
+.lc-metric strong small {
+  color: #aaa39f;
+  font-family: var(--f-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.lc-metric__caption {
+  color: #77716e;
+  font-size: 0.69rem;
+}
+.lc-achievements {
+  margin-top: 25px;
+  padding: 18px;
+  border: 1px solid rgba(226, 182, 20, 0.18);
+  border-radius: 12px;
+  background: linear-gradient(120deg, rgba(226, 182, 20, 0.055), rgba(8, 8, 9, 0.45));
+}
+.lc-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 13px;
+}
+.lc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: min(100%, 220px);
+  padding: 11px 14px;
+  border: 1px solid rgba(226, 182, 20, 0.2);
+  border-radius: 10px;
+  background: rgba(8, 8, 9, 0.72);
+}
+.lc-badge__icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 9px;
+  color: #e2b614;
+  background: rgba(226, 182, 20, 0.12);
+  font-size: 1.15rem;
+}
+.lc-badge strong,
+.lc-badge small {
+  display: block;
+}
+.lc-badge strong {
+  color: #f4df9d;
+  font-size: 0.84rem;
+}
+.lc-badge small {
+  margin-top: 2px;
+  color: #898174;
+  font-size: 0.67rem;
+}
+.lc-rank { margin-top: 14px; }
+.lc-rank strong { color: #f6f3f0; }
+.lc-heatmap-heading { margin: 25px 0 12px; }
+.lc-card .heatmap-scroll {
+  padding: 12px 0;
+  scrollbar-width: thin;
+}
+.lc-card .cell { width: 11px; height: 11px; }
+@media (max-width: 760px) {
+  .lc-overview { grid-template-columns: 1fr; }
+  .lc-solved { min-height: 140px; }
+  .lc-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .lc-card { padding: 15px; }
+  .lc-difficulty { gap: 7px; }
+  .lc-difficulty__item { padding: 13px 10px; }
+  .lc-difficulty__item span { font-size: 0.76rem; }
+  .lc-metric { min-height: 105px; padding: 12px; }
+  .lc-badge { width: 100%; }
+  .lc-card__head { align-items: flex-start; }
+}
+
