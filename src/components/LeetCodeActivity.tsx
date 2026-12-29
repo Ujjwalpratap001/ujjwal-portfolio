@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { asset } from "../lib/assets";
-import SectionHeading from "./SectionHeading";
+import { LeetCodeIcon } from "./Icons";
 import "./ActivityCards.css";
 
 const LEETCODE_USERNAME = "ujjavalpratap";
@@ -243,7 +243,19 @@ export default function LeetCodeActivity() {
   return (
     <section id="leetcode" className="section leetcode" aria-labelledby="leetcode-title">
       <div className="wrap">
-        <SectionHeading id="leetcode-title" lines={["LeetCode", "progress."]} />
+        <div className="lc-section-brand">
+          <div className="lc-section-brand__icon" aria-hidden="true">
+            <LeetCodeIcon size={34} />
+          </div>
+          <div className="lc-section-brand__copy">
+            <p className="lc-section-brand__eyebrow">CODING PROFILE</p>
+            <h2 id="leetcode-title" className="heading lc-section-brand__title">
+              <span className="mask"><span data-rise>LeetCode</span></span>
+              <span className="mask"><span className="lc-section-brand__accent" data-rise>Progress.</span></span>
+            </h2>
+          </div>
+          <span className="lc-section-brand__tag">PROBLEM SOLVING</span>
+        </div>
 
         <div className="lc-layout">
           <aside className="lc-profile">
