@@ -4,7 +4,7 @@ import { githubUrl, site } from '../data/portfolioData';
 import CountUp from '../components/CountUp';
 import { GitHubIcon } from '../components/Icons';
 import { useAsync, useInView, formatDate } from '../lib/hooks';
-import { getGitHubContributions, getGitHubProfile } from '../lib/github';
+import { getGitHubCommitCount, getGitHubContributions, getGitHubProfile } from '../lib/github';
 import type { ContributionDay } from '../lib/github';
 
 /** Lays the days out like GitHub does: one column per week, Sunday at the top. */
@@ -64,6 +64,10 @@ export default function GitHubActivity() {
 
   const profile = useAsync(() => getGitHubProfile(username), enabled, [username]);
   const contrib = useAsync(() => getGitHubContributions(username), enabled, [username]);
+  const commits = useAsync(() => getGitHubCommitCount(username), enabled, [username]);
+  const activeDays = contrib.status === 'success'
+    ? contrib.data.days.filter((day) => day.count > 0).length
+    : null;
 
   return (
     <section id="activity" ref={ref} className="section activity" aria-labelledby="gh-title">
@@ -104,12 +108,16 @@ export default function GitHubActivity() {
 
               <dl className="gh__stats">
                 <div>
-                  <dt>Public repositories</dt>
-                  <dd>{profile.status === 'success' ? <CountUp value={profile.data.public_repos} /> : profile.status === 'loading' ? '…' : 'n/a'}</dd>
+                  <dt>Total repositories <small>(public)</small></dt>
+                  <dd>{profile.status === 'success' ? <CountUp value={profile.data.public_repos} /> : profile.status === 'loading' ? '…' : '—'}</dd>
                 </div>
                 <div>
-                  <dt>Followers</dt>
-                  <dd>{profile.status === 'success' ? <CountUp value={profile.data.followers} /> : profile.status === 'loading' ? '…' : 'n/a'}</dd>
+                  <dt>Active days <small>(last 12 months)</small></dt>
+                  <dd>{activeDays !== null ? <CountUp value={activeDays} /> : contrib.status === 'loading' ? '…' : '—'}</dd>
+                </div>
+                <div>
+                  <dt>Public commits</dt>
+                  <dd>{commits.status === 'success' ? <CountUp value={commits.data} /> : commits.status === 'loading' ? '…' : '—'}</dd>
                 </div>
               </dl>
 
