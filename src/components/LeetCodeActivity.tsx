@@ -293,6 +293,27 @@ export default function LeetCodeActivity() {
                 </div>
               </div>
 
+              <div className="lc-heatmap-heading">
+                <h4>Submission activity</h4>
+                <span>Daily contributions over the past year</span>
+              </div>
+              <div className="heatmap-scroll" aria-label="LeetCode submission heatmap for the last year">
+                <div className="heatmap">
+                  {weeks.map((week, index) => (
+                    <div className="heatmap-col" key={index}>
+                      {week.map((cell) => (
+                        <div
+                          key={cell.key}
+                          className={"cell " + (cell.future ? "future" : "l" + getLevel(cell.count))}
+                          title={cell.key + ": " + cell.count + " submissions"}
+                        />
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+
               <div className="lc-section-heading">
                 <h4>Activity & consistency</h4>
                 <span>Last 12 months + all-time activity</span>
@@ -341,26 +362,6 @@ export default function LeetCodeActivity() {
               {data.ranking !== null && (
                 <p className="act-note lc-rank">Global rank: <strong>{data.ranking.toLocaleString()}</strong></p>
               )}
-
-              <div className="lc-heatmap-heading">
-                <h4>Submission activity</h4>
-                <span>Daily contributions over the past year</span>
-              </div>
-              <div className="heatmap-scroll" aria-label="LeetCode submission heatmap for the last year">
-                <div className="heatmap">
-                  {weeks.map((week, index) => (
-                    <div className="heatmap-col" key={index}>
-                      {week.map((cell) => (
-                        <div
-                          key={cell.key}
-                          className={"cell " + (cell.future ? "future" : "l" + getLevel(cell.count))}
-                          title={cell.key + ": " + cell.count + " submissions"}
-                        />
-                      ))}
-                    </div>
-                  ))}
-                </div>
-              </div>
 
               <div className="act-footer">
                 <span>{state.fromCache ? "Saved stats" : "Live stats"} · Updated {new Date(state.savedAt).toLocaleString()}</span>
