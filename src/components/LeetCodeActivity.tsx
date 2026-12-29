@@ -162,7 +162,13 @@ function buildCounts(calendar: Calendar) {
 }
 
 function getStats(counts: Record<string, number>) {
-  const activeDays = Object.keys(counts).filter((key) => counts[key] > 0).sort();
+  const cutoff = new Date();
+  cutoff.setUTCHours(0, 0, 0, 0);
+  cutoff.setUTCDate(cutoff.getUTCDate() - 364);
+  const cutoffKey = toDateKey(cutoff);
+  const activeDays = Object.keys(counts)
+    .filter((key) => key >= cutoffKey && counts[key] > 0)
+    .sort();
   const totalSubmissions = activeDays.reduce((sum, day) => sum + counts[day], 0);
 
   let maxStreak = 0;
@@ -237,10 +243,15 @@ export default function LeetCodeActivity() {
       <div className="wrap">
         <SectionHeading id="leetcode-title" lines={["LeetCode", "progress."]} />
 
-        <div className="act-card">
-          <div className="act-head">
-            <h3>Problem-solving activity</h3>
-            <a href={profileUrl} target="_blank" rel="noreferrer">@{LEETCODE_USERNAME}</a>
+        <div className="act-card lc-card">
+          <div className="act-head lc-card__head">
+            <div>
+              <p className="lc-eyebrow">CONSISTENCY • PROBLEM SOLVING</p>
+              <h3>My LeetCode Journey</h3>
+            </div>
+            <a className="lc-profile-link" href={profileUrl} target="_blank" rel="noreferrer">
+              @{LEETCODE_USERNAME} <span aria-hidden="true">↗</span>
+            </a>
           </div>
 
           {state.status === "loading" && (
@@ -259,21 +270,82 @@ export default function LeetCodeActivity() {
 
           {state.status === "success" && data && (
             <>
-              <div className="act-stats">
-                <div><strong>{data.solved.toLocaleString()}</strong><span>problems solved</span></div>
-                <div><strong>{data.easy.toLocaleString()}</strong><span>easy solved</span></div>
-                <div><strong>{data.medium.toLocaleString()}</strong><span>medium solved</span></div>
-                <div><strong>{data.hard.toLocaleString()}</strong><span>hard solved</span></div>
-                <div><strong>{activity.totalSubmissions.toLocaleString()}</strong><span>submissions (last year)</span></div>
-                <div><strong>{data.activeDays.toLocaleString()}</strong><span>active days</span></div>
-                <div><strong>{data.currentStreak.toLocaleString()}</strong><span>current streak</span></div>
-                <div><strong>{activity.maxStreak.toLocaleString()}</strong><span>longest streak (last year)</span></div>
+              <div className="lc-overview">
+                <div className="lc-solved">
+                  <span className="lc-solved__label">TOTAL PROBLEMS SOLVED</span>
+                  <strong>{data.solved.toLocaleString()}</strong>
+                  <span className="lc-solved__caption">Problems completed on LeetCode</span>
+                </div>
+
+                <div className="lc-difficulty">
+                  <div className="lc-difficulty__item lc-difficulty__item--easy">
+                    <span>Easy</span>
+                    <strong>{data.easy.toLocaleString()}</strong>
+                  </div>
+                  <div className="lc-difficulty__item lc-difficulty__item--medium">
+                    <span>Medium</span>
+                    <strong>{data.medium.toLocaleString()}</strong>
+                  </div>
+                  <div className="lc-difficulty__item lc-difficulty__item--hard">
+                    <span>Hard</span>
+                    <strong>{data.hard.toLocaleString()}</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lc-section-heading">
+                <h4>Activity & consistency</h4>
+                <span>Last 12 months + all-time activity</span>
+              </div>
+
+              <div className="lc-metrics">
+                <div className="lc-metric">
+                  <span className="lc-metric__label">Submissions</span>
+                  <strong>{activity.totalSubmissions.toLocaleString()}</strong>
+                  <span className="lc-metric__caption">In the last year</span>
+                </div>
+                <div className="lc-metric lc-metric--highlight">
+                  <span className="lc-metric__label">Total active days</span>
+                  <strong>{data.activeDays.toLocaleString()}</strong>
+                  <span className="lc-metric__caption">All-time activity</span>
+                </div>
+                <div className="lc-metric">
+                  <span className="lc-metric__label">Current streak</span>
+                  <strong>{data.currentStreak.toLocaleString()} <small>days</small></strong>
+                  <span className="lc-metric__caption">Consecutive days</span>
+                </div>
+                <div className="lc-metric">
+                  <span className="lc-metric__label">Longest streak</span>
+                  <strong>{activity.maxStreak.toLocaleString()} <small>days</small></strong>
+                  <span className="lc-metric__caption">Best streak in the last year</span>
+                </div>
+              </div>
+
+              <div className="lc-achievements">
+                <div className="lc-achievements__intro">
+                  <h4>LeetCode Milestones</h4>
+                  <span>Badges earned</span>
+                </div>
+                <div className="lc-badges">
+                  <div className="lc-badge">
+                    <span className="lc-badge__icon" aria-hidden="true">★</span>
+                    <span><strong>50 Days Badge</strong><small>LeetCode annual challenge</small></span>
+                  </div>
+                  <div className="lc-badge">
+                    <span className="lc-badge__icon" aria-hidden="true">🏅</span>
+                    <span><strong>100 Days Badge</strong><small>LeetCode annual challenge</small></span>
+                  </div>
+                </div>
               </div>
 
               {data.ranking !== null && (
-                <p className="act-note">Global rank: {data.ranking.toLocaleString()}</p>
+                <p className="act-note lc-rank">Global rank: <strong>{data.ranking.toLocaleString()}</strong></p>
               )}
 
+              <div className="lc-heatmap-heading">
+                <h4>Submission activity</h4>
+                <span>Daily contributions over the past year</span>
+              </div>
               <div className="heatmap-scroll" aria-label="LeetCode submission heatmap for the last year">
                 <div className="heatmap">
                   {weeks.map((week, index) => (
@@ -281,8 +353,8 @@ export default function LeetCodeActivity() {
                       {week.map((cell) => (
                         <div
                           key={cell.key}
-                          className={`cell ${cell.future ? "future" : "l" + getLevel(cell.count)}`}
-                          title={`${cell.key}: ${cell.count} submission${cell.count === 1 ? "" : "s"}`}
+                          className={"cell " + (cell.future ? "future" : "l" + getLevel(cell.count))}
+                          title={cell.key + ": " + cell.count + " submissions"}
                         />
                       ))}
                     </div>
