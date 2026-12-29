@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { githubUrl, site } from '../data/portfolioData';
 import CountUp from '../components/CountUp';
 import { GitHubIcon } from '../components/Icons';
+import { asset } from '../lib/assets';
 import { useAsync, useInView, formatDate } from '../lib/hooks';
 import { getGitHubCommitCount, getGitHubContributions, getGitHubProfile } from '../lib/github';
 import type { ContributionDay } from '../lib/github';
@@ -95,7 +96,7 @@ export default function GitHubActivity() {
           <div className="gh">
             <aside className="gh__profile">
               <img
-                src="/assets/github-profile-photo.png"
+                src={asset('assets/github-profile-photo.png')}
                 alt="Ujjwal Pratap's GitHub profile photo"
                 width={80}
                 height={80}
