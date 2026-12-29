@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
+import { asset } from "../lib/assets";
 import SectionHeading from "./SectionHeading";
 import "./ActivityCards.css";
 
@@ -243,15 +245,33 @@ export default function LeetCodeActivity() {
       <div className="wrap">
         <SectionHeading id="leetcode-title" lines={["LeetCode", "progress."]} />
 
-        <div className="act-card lc-card">
+        <div className="lc-layout">
+          <aside className="lc-profile">
+            <img
+              className="lc-profile__avatar"
+              src={asset("leetcode-profile.webp")}
+              alt="Ujjwal Pratap"
+              width={112}
+              height={112}
+              loading="lazy"
+            />
+            <div className="lc-profile__identity">
+              <p className="lc-profile__name">Ujjwal Pratap</p>
+              <p className="lc-profile__handle">@ujjavalpratap</p>
+              <p className="lc-profile__platform">LeetCode profile</p>
+            </div>
+            <p className="lc-profile__bio">B.Tech CSE Student <span>·</span> Java <span>·</span> DSA <span>·</span> Problem Solving</p>
+            <a className="btn btn--primary lc-profile__button" href={profileUrl} target="_blank" rel="noreferrer">
+              Visit my LeetCode profile <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </aside>
+
+          <div className="act-card lc-card">
           <div className="act-head lc-card__head">
             <div>
               <p className="lc-eyebrow">CONSISTENCY • PROBLEM SOLVING</p>
               <h3>My LeetCode Journey</h3>
             </div>
-            <a className="lc-profile-link" href={profileUrl} target="_blank" rel="noreferrer">
-              @{LEETCODE_USERNAME} <span aria-hidden="true">↗</span>
-            </a>
           </div>
 
           {state.status === "loading" && (
@@ -371,6 +391,7 @@ export default function LeetCodeActivity() {
               </div>
             </>
           )}
+          </div>
         </div>
       </div>
     </section>

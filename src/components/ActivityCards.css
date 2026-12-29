@@ -818,3 +818,95 @@
   .lc-card__head { align-items: flex-start; }
 }
 
+
+
+/* LeetCode profile panel, aligned with the GitHub profile layout */
+.lc-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.72fr) minmax(0, 2.28fr);
+  gap: clamp(18px, 3vw, 28px);
+  align-items: start;
+}
+.lc-profile {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 14px;
+  margin: 24px 0;
+  padding: clamp(18px, 2.6vw, 26px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(155deg, var(--burgundy), var(--bg2) 72%);
+}
+.lc-profile__avatar {
+  display: block;
+  width: 104px;
+  height: 104px;
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 28%;
+  background: var(--bg);
+}
+.lc-profile__identity {
+  display: grid;
+  gap: 3px;
+}
+.lc-profile__name {
+  color: var(--text);
+  font-family: var(--f-head);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+.lc-profile__handle {
+  color: var(--orange);
+  font-size: 0.92rem;
+}
+.lc-profile__platform {
+  color: var(--muted);
+  font-size: 0.83rem;
+}
+.lc-profile__bio {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+.lc-profile__bio span {
+  color: var(--orange);
+  padding-inline: 2px;
+}
+.lc-profile__button {
+  width: 100%;
+  justify-content: center;
+  white-space: normal;
+  text-align: center;
+}
+.lc-layout > .lc-card {
+  min-width: 0;
+  margin: 24px 0;
+}
+@media (max-width: 960px) {
+  .lc-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .lc-profile {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 16px;
+    margin-bottom: 0;
+  }
+  .lc-profile__avatar { grid-row: span 2; }
+  .lc-profile__bio,
+  .lc-profile__button { grid-column: 1 / -1; }
+  .lc-profile__button { width: fit-content; }
+}
+@media (max-width: 480px) {
+  .lc-profile { padding: 16px; }
+  .lc-profile__avatar { width: 82px; height: 82px; }
+  .lc-profile__name { font-size: 1.2rem; }
+  .lc-profile__bio { font-size: 0.82rem; }
+  .lc-profile__button { width: 100%; }
+}
