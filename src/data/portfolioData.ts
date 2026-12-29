@@ -211,27 +211,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'unglitype',
-    title: 'UngliType',
-    tagline: 'Ungli chalao, speed badhao!',
-    description:
-      'A free four-pillar typing platform to learn touch typing, practice speed tests, compete in typing games, and prepare for government job typing exams in English and Hindi.',
-    category: 'Typing platform',
-    stack: ['HTML', 'CSS', 'JavaScript'],
-    image: 'https://ujjwalpratap001.github.io/unglitype/assets/og-image.svg',
-    mockup: 'none',
-    github: 'https://github.com/Ujjwalpratap001/unglitype',
-    live: 'https://ujjwalpratap001.github.io/unglitype/',
-    status: 'Live',
-    featured: true,
-    features: [
-      { label: '30 guided touch-typing lessons', state: 'built' },
-      { label: 'Typing tests with WPM and accuracy tracking', state: 'built' },
-      { label: 'Typing games, ghost race and daily challenge', state: 'built' },
-      { label: 'SSC, Railway and Court exam mocks in English and Hindi', state: 'built' },
-    ],
-  },
-  {
     id: 'gla-examprep',
     title: 'GLA ExamPrep',
     tagline: 'Learn. Practice. Succeed.',
